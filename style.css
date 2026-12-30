@@ -1,19 +1,137 @@
-#start-btn
-{
-    width: 40%;
-} 
-#camera
-{
-    width:360px;
-    height: 250px;
-    border:1px solid grey;
+:root {
+  color-scheme: light dark;
+  --paper: #efe9dc;
+  --ink: #1d1a16;
+  --soft: #625a4e;
+  --line: #1d1a16;
+  --well: #dcd4c3;
+  --red: #b8321f;
+  --on-red: #fff8ee;
+  --print: #fffdf8;
 }
-#logo_img
-{
-    width: 150px;
-    border-radius: 100px;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161412;
+    --ink: #ede6d8;
+    --soft: #a79e8e;
+    --line: #6d655a;
+    --well: #0b0a09;
+    --red: #e2563f;
+    --on-red: #190a06;
+    --print: #ede6d8;
+  }
 }
-#textbox
-{
-    width: 300px;
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding:
+    max(1.25rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding-bottom: .9rem;
+  border-bottom: 3px double var(--line);
+  margin-bottom: 1rem;
+}
+header img { width: 56px; height: 56px; object-fit: cover; border: 1px solid var(--line); }
+h1 {
+  margin: 0;
+  font: 700 clamp(1.5rem, 7vw, 2.1rem)/1.05 "Avenir Next Condensed", "Bahnschrift", "Roboto Condensed", sans-serif;
+  text-transform: uppercase;
+}
+header p { margin: .15rem 0 0; color: var(--soft); }
+
+.finder {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--well);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+/* viewfinder corner marks */
+.finder::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  --c: var(--ink);
+  background:
+    linear-gradient(var(--c) 0 0) top left / 28px 3px,
+    linear-gradient(var(--c) 0 0) top left / 3px 28px,
+    linear-gradient(var(--c) 0 0) top right / 28px 3px,
+    linear-gradient(var(--c) 0 0) top right / 3px 28px,
+    linear-gradient(var(--c) 0 0) bottom left / 28px 3px,
+    linear-gradient(var(--c) 0 0) bottom left / 3px 28px,
+    linear-gradient(var(--c) 0 0) bottom right / 28px 3px,
+    linear-gradient(var(--c) 0 0) bottom right / 3px 28px;
+  background-repeat: no-repeat;
+}
+video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1); }
+.idle { margin: 0; padding: 1.5rem; text-align: center; color: var(--soft); font-size: .95rem; }
+.count {
+  position: relative;
+  z-index: 1;
+  font: 700 7rem/1 "Avenir Next Condensed", "Bahnschrift", "Roboto Condensed", sans-serif;
+  color: #fff;
+  text-shadow: 0 2px 0 #000, 0 0 2px #000;
+}
+
+.status { margin: .9rem 0 .25rem; font-weight: 600; }
+.heard { margin: 0 0 1rem; color: var(--soft); overflow-wrap: anywhere; }
+.heard output { color: var(--ink); font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; }
+
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; }
+button, .button {
+  flex: 1 1 10rem;
+  min-height: 3.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .6rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button.primary { background: var(--red); border-color: var(--red); color: var(--on-red); }
+button:active, .button:active { transform: translateY(1px); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+figure {
+  margin: 1.75rem 0 0;
+  padding: .75rem .75rem .9rem;
+  background: var(--print);
+  color: #1d1a16;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+}
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: .7rem 0; text-align: center; font-family: "Bradley Hand", "Segoe Print", cursive; font-size: 1.2rem; }
+figure button, figure .button { color: #1d1a16; border-color: #1d1a16; }
